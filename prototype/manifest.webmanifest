@@ -1,0 +1,12 @@
+{
+  "name": "The Conservator",
+  "short_name": "Conservator",
+  "description": "Restore real old master paintings, one swab at a time.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f2826",
+  "theme_color": "#26322e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

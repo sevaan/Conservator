@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Conservator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#26322e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="work-title">
+    <span class="t" id="title">&nbsp;</span>
+    <span class="a" id="byline">&nbsp;</span>
+  </div>
+  <div class="meter" aria-live="polite">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle class="track" cx="18" cy="18" r="15"></circle>
+      <circle class="fill" id="ring" cx="18" cy="18" r="15"></circle>
+    </svg>
+    <span id="pct">0%</span>
+  </div>
+  <button class="quiet" id="sound" aria-pressed="true">Sound on</button>
+  <button class="quiet" id="restart">Start over</button>
+</header>
+
+<main id="stage">
+  <div id="work">
+    <canvas id="view"></canvas>
+    <div id="zones" aria-hidden="true"></div>
+    <div id="split" hidden><span aria-hidden="true"></span></div>
+  </div>
+  <button id="lamp" aria-label="Lamp. Drag it to move the light."></button>
+  <button id="fit" hidden>Fit to screen</button>
+  <div id="toast" role="status"></div>
+  <p id="loading">Unpacking the crate</p>
+</main>
+
+<nav class="tray" aria-label="Tools">
+  <button id="swab" class="tool primary">
+    <svg viewBox="0 0 48 24" aria-hidden="true">
+      <rect x="18" y="10.5" width="28" height="3" rx="1.5" fill="#c9a86a"></rect>
+      <ellipse id="swabTip" cx="11" cy="12" rx="10" ry="7.5" fill="#f4f0e6"></ellipse>
+    </svg>
+    <span class="label">Fresh swab</span>
+    <span class="sub" id="used">None used yet</span>
+  </button>
+  <button id="uv" class="tool" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-2 7v9a3 3 0 0 1-6 0v-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.3 10h5.4" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span class="label">UV lamp</span>
+  </button>
+  <button id="before" class="tool" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v18" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span class="label">Before</span>
+  </button>
+  <button id="hint" class="tool" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span class="label">What’s left</span>
+  </button>
+</nav>
+
+<section id="plaque" hidden aria-live="polite">
+  <h1 id="pTitle"></h1>
+  <p class="maker" id="pMaker"></p>
+  <p class="facts" id="pFacts"></p>
+  <p class="story" id="pStory"></p>
+  <p class="credit" id="pCredit"></p>
+  <div class="actions">
+    <button id="pCompare">Compare with before</button>
+    <button id="pAgain">Restore it again</button>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
