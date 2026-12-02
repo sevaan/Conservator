@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "support": "canvas",
+  "relief": {
+    "file": "relief.jpg",
+    "width": 1544,
+    "height": 2048
+  },
+  "threadsPerCm": 12,
+  "craquelure": {
+    "seed": 2041504079,
+    "cellCm": [
+      0.8,
+      0.8
+    ],
+    "amount": 0.5
+  }
+}

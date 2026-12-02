@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { tilePath, type Pyramid } from '../../src/data/pyramid';
+import type { Surface } from '../../src/data/surface';
 import { validateRecord, type PaintingIndex, type PaintingRecord } from '../../src/data/record';
 
 const dir = path.resolve(import.meta.dirname, '../../public/assets/paintings');
@@ -44,6 +45,14 @@ describe('painting library', () => {
         }
       }
       expect(missing).toEqual([]);
+    });
+
+    it('has its surface maps', () => {
+      const surface = read<Surface>(`${id}/surface.json`);
+      expect(['canvas', 'panel']).toContain(surface.support);
+      expect(existsSync(path.join(dir, id, surface.relief.file))).toBe(true);
+      expect(surface.relief.width / surface.relief.height).toBeCloseTo(pyramid.width / pyramid.height, 2);
+      expect(surface.threadsPerCm > 0).toBe(surface.support === 'canvas');
     });
 
     it('keeps the proportions of the source image', () => {

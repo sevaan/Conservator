@@ -1,6 +1,9 @@
 // Asset pipeline: museum object -> licence record + tile pyramid in the repository.
 //
-//   npm run fetch-painting -- <museum> <object id> [--max-edge 8192] [--tile 512]
+//   npm run fetch-painting -- <museum> <object id> [--max-edge 8192] [--tile 512] [--surface-only]
+//
+// --surface-only rederives the relief map for a painting already packaged,
+// without recutting its tiles.
 //
 //   npm run fetch-painting -- cma 1976.2
 //   npm run fetch-painting -- getty 78.PB.246
@@ -22,6 +25,7 @@ import { buildPyramid, tileCount, tilePath, tilePixels, type Pyramid } from '../
 import { validateRecord, type PaintingIndex, type PaintingRecord } from '../src/data/record';
 import { cleveland } from './museums/cleveland';
 import { getty } from './museums/getty';
+import { deriveSurface } from './lib/surface';
 import { LicenceError, USER_AGENT, type MuseumAdapter } from './museums/types';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,7 +39,8 @@ function parseArgs(argv: string[]) {
   const positional: string[] = [];
   const flags: Record<string, string> = {};
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) flags[argv[i].slice(2)] = argv[++i] ?? '';
+    if (argv[i] === '--surface-only') flags['surface-only'] = 'yes';
+    else if (argv[i].startsWith('--')) flags[argv[i].slice(2)] = argv[++i] ?? '';
     else positional.push(argv[i]);
   }
   const [museum, objectId] = positional;
@@ -48,6 +53,7 @@ function parseArgs(argv: string[]) {
     objectId,
     maxEdge: Number(flags['max-edge'] ?? 8192),
     tileSize: Number(flags['tile'] ?? 512),
+    surfaceOnly: flags['surface-only'] === 'yes',
   };
 }
 
@@ -133,7 +139,7 @@ async function updateIndex(id: string): Promise<void> {
 }
 
 async function main() {
-  const { adapter, objectId, maxEdge, tileSize } = parseArgs(process.argv.slice(2));
+  const { adapter, objectId, maxEdge, tileSize, surfaceOnly } = parseArgs(process.argv.slice(2));
 
   console.log(`1. Licence check: ${adapter.name}, ${objectId}`);
   const { sourceImageUrl, sourceFileName, ...facts } = await adapter.fetchWork(objectId);
@@ -160,29 +166,39 @@ async function main() {
   if (problems.length) throw new Error(`Record for ${record.id} is incomplete:\n  ${problems.join('\n  ')}`);
   console.log(`  ${meta.width} x ${meta.height}, ${(record.sourceImage.bytes / 1e6).toFixed(1)} MB`);
 
-  console.log('3. Tile pyramid');
-  const scale = Math.min(1, maxEdge / Math.max(meta.width, meta.height));
-  const pyramid = buildPyramid(Math.round(meta.width * scale), Math.round(meta.height * scale), tileSize);
   const dir = path.join(OUT, record.id);
-  const building = `${dir}.building`;
-  await rm(building, { recursive: true, force: true });
-  await mkdir(building, { recursive: true });
-  console.log(`  ${pyramid.width} x ${pyramid.height}, ${pyramid.levels.length} levels`);
-  await cutPyramid(source, pyramid, building);
-  await sharp(source, { limitInputPixels: false })
-    .rotate()
-    .resize(640, 640, { fit: 'inside' })
-    .toColourspace('srgb')
-    .jpeg({ quality: 82, mozjpeg: true })
-    .toFile(path.join(building, 'thumb.jpg'));
+  const building = surfaceOnly ? dir : `${dir}.building`;
+  if (surfaceOnly) {
+    if (!existsSync(path.join(dir, 'pyramid.json'))) throw new Error(`${record.id} is not packaged yet; run without --surface-only first`);
+    console.log('3. Tile pyramid: kept');
+  } else {
+    console.log('3. Tile pyramid');
+    const scale = Math.min(1, maxEdge / Math.max(meta.width, meta.height));
+    const pyramid = buildPyramid(Math.round(meta.width * scale), Math.round(meta.height * scale), tileSize);
+    await rm(building, { recursive: true, force: true });
+    await mkdir(building, { recursive: true });
+    console.log(`  ${pyramid.width} x ${pyramid.height}, ${pyramid.levels.length} levels`);
+    await cutPyramid(source, pyramid, building);
+    await sharp(source, { limitInputPixels: false })
+      .rotate()
+      .resize(640, 640, { fit: 'inside' })
+      .toColourspace('srgb')
+      .jpeg({ quality: 82, mozjpeg: true })
+      .toFile(path.join(building, 'thumb.jpg'));
+    await writeFile(path.join(building, 'pyramid.json'), JSON.stringify(pyramid, null, 2) + '\n');
+  }
 
-  // 4. Surface maps (relief, weave, craquelure) are derived here from M1 on.
+  console.log('4. Surface maps');
+  const surface = await deriveSurface(source, path.join(building, 'relief.jpg'), record.id, record.medium);
+  await writeFile(path.join(building, 'surface.json'), JSON.stringify(surface, null, 2) + '\n');
+  console.log(`  ${surface.support}, relief ${surface.relief.width} x ${surface.relief.height}`);
 
-  console.log('4. Package');
+  console.log('5. Package');
   await writeFile(path.join(building, 'record.json'), JSON.stringify(record, null, 2) + '\n');
-  await writeFile(path.join(building, 'pyramid.json'), JSON.stringify(pyramid, null, 2) + '\n');
-  await rm(dir, { recursive: true, force: true });
-  await rename(building, dir);
+  if (!surfaceOnly) {
+    await rm(dir, { recursive: true, force: true });
+    await rename(building, dir);
+  }
   await updateIndex(record.id);
   console.log(`  wrote ${path.relative(ROOT, dir)}`);
 }
