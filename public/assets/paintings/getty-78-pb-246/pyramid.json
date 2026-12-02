@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "width": 6265,
+  "height": 8045,
+  "tileSize": 512,
+  "format": "jpg",
+  "levels": [
+    {
+      "level": 0,
+      "width": 392,
+      "height": 503,
+      "cols": 1,
+      "rows": 1
+    },
+    {
+      "level": 1,
+      "width": 784,
+      "height": 1006,
+      "cols": 2,
+      "rows": 2
+    },
+    {
+      "level": 2,
+      "width": 1567,
+      "height": 2012,
+      "cols": 4,
+      "rows": 4
+    },
+    {
+      "level": 3,
+      "width": 3133,
+      "height": 4023,
+      "cols": 7,
+      "rows": 8
+    },
+    {
+      "level": 4,
+      "width": 6265,
+      "height": 8045,
+      "cols": 13,
+      "rows": 16
+    }
+  ]
+}

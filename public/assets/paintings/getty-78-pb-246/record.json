@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "getty-78-pb-246",
+  "title": "An Old Man in Military Costume",
+  "artist": "Rembrandt Harmensz. van Rijn",
+  "artistDates": "Dutch, 1606–1669",
+  "date": "about 1630–1631",
+  "medium": "Oil on panel",
+  "dimensions": {
+    "heightCm": 65.7,
+    "widthCm": 51.8,
+    "text": "65.7 × 51.8 cm"
+  },
+  "museum": "The J. Paul Getty Museum",
+  "accessionNumber": "78.PB.246",
+  "creditLine": "The J. Paul Getty Museum, Los Angeles",
+  "museumPageUrl": "https://www.getty.edu/art/collection/object/103RE6",
+  "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "licenceEvidence": [
+    {
+      "url": "https://media.getty.edu/iiif/manifest/3/60a63c0a-dd72-4e82-b811-7ee6c98f958c",
+      "field": "items[label=\"Front\"].rights",
+      "value": "http://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "url": "https://media.getty.edu/iiif/manifest/3/60a63c0a-dd72-4e82-b811-7ee6c98f958c",
+      "field": "items[label=\"Front\"].metadata[\"Open Content Quality\"]",
+      "value": "Yes"
+    },
+    {
+      "url": "https://media.getty.edu/iiif/manifest/3/60a63c0a-dd72-4e82-b811-7ee6c98f958c",
+      "field": "requiredStatement",
+      "value": "Images provided here are believed to be in the public domain and are available under CC0 through Getty’s Open Content Program. Texts provided here are © J. Paul Getty Trust, licensed under CC BY 4.0. Terms of use for the Getty logo can be found here."
+    }
+  ],
+  "otherViews": [
+    {
+      "label": "back unframed",
+      "url": "https://media.getty.edu/iiif/image/f30342d8-2be7-4543-ae01-2f4c91d0855b/full/max/0/default.jpg",
+      "width": 6516,
+      "height": 8323,
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "label": "Framed",
+      "url": "https://media.getty.edu/iiif/image/9a66a3d4-c8e4-47eb-b7cf-e4abb09cd680/full/max/0/default.jpg",
+      "width": 10251,
+      "height": 11991,
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "dateChecked": "2026-12-01",
+  "sourceImage": {
+    "url": "https://media.getty.edu/iiif/image/116f2def-eb34-4fcf-bfeb-fd6ab291bd3f/full/max/0/default.jpg",
+    "width": 6265,
+    "height": 8045,
+    "bytes": 5279945,
+    "sha256": "0fceeea3b899ad4a940fe394cf20c727c3d424833a68446602c5fea77760856e"
+  }
+}
