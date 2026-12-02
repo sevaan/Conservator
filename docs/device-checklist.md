@@ -14,3 +14,16 @@ Automated tests run in desktop Chromium at a phone viewport. These need a hand a
 - [ ] The arrows on the label change painting.
 - [ ] Rotating the phone keeps the picture whole and centred.
 - [ ] Added to the Home Screen, it opens full screen with the notch area clear.
+
+## M1
+
+- [ ] First impression: does it look like a real painting in a real frame, or like a photo with an effect on it?
+- [ ] With the whole picture showing, drag slowly. It leans, the highlight in the varnish travels across the surface, and it settles back when you let go.
+- [ ] Tap Tilt and allow motion access. Rock the phone gently: the picture leans with it and the light moves. Hold still: it comes back to level within a few seconds.
+- [ ] Drag the lamp (the small sun). Highlights and the frame's shadow on the picture follow it.
+- [ ] Raking light: relief stands out without the picture going black. Drag the lamp round the picture; it stays outside the edge.
+- [ ] Zoom in under raking light on the Caravaggio: canvas weave and cracks are crisp, with no shimmer or moire while moving.
+- [ ] Zoom in on the Rembrandt: the face does not look embossed or plastic in normal light.
+- [ ] Frame off and on: the picture refits smoothly.
+- [ ] Everything above holds 60 fps. Watch for stutter while zoomed in under raking light, the heaviest case.
+- [ ] The phone does not get warm after a few minutes of looking without touching (nothing should be drawing while still).
