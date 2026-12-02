@@ -96,7 +96,8 @@ for (const id of ids) {
     expect(held.zoom).toBeCloseTo(1, 3);
     await page.screenshot(shot(`${id}-3-tilted`));
     await page.mouse.up();
-    await expect.poll(async () => Math.abs((await state(page)).tilt.y)).toBeLessThan(0.05);
+    // CI draws in software at a few frames a second, so allow it time to settle.
+    await expect.poll(async () => Math.abs((await state(page)).tilt.y), { timeout: 30_000 }).toBeLessThan(0.05);
     await ready(page);
 
     // Raking light keeps the picture readable and brings out relief:
@@ -122,7 +123,7 @@ for (const id of ids) {
 
     // The frame lifts off, and the bare picture is refitted to the screen.
     await page.locator('#t-frame').click();
-    await expect.poll(async () => (await state(page)).zoom).toBeCloseTo(1, 3);
+    await expect.poll(async () => (await state(page)).zoom, { timeout: 30_000 }).toBeCloseTo(1, 3);
     await ready(page);
     expect((await state(page)).framed).toBe(false);
     await page.screenshot(shot(`${id}-5-raking-bare`));
@@ -131,7 +132,7 @@ for (const id of ids) {
     const spot = { x: size.width * 0.5, y: size.height * 0.33 };
     await page.touchscreen.tap(spot.x, spot.y);
     await page.touchscreen.tap(spot.x, spot.y);
-    await expect.poll(async () => (await state(page)).zoom).toBeGreaterThan(3.5);
+    await expect.poll(async () => (await state(page)).zoom, { timeout: 30_000 }).toBeGreaterThan(3.5);
     await ready(page);
     await expect(page.locator('#whole')).toBeVisible();
     await page.screenshot(shot(`${id}-6-raking-closer`));
@@ -147,7 +148,7 @@ for (const id of ids) {
 
     // And back.
     await page.locator('#whole').click();
-    await expect.poll(async () => (await state(page)).zoom).toBeCloseTo(1, 3);
+    await expect.poll(async () => (await state(page)).zoom, { timeout: 30_000 }).toBeCloseTo(1, 3);
 
     expect(offsite, 'nothing may load from another server').toEqual([]);
     expect(errors).toEqual([]);
