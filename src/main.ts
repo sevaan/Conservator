@@ -117,8 +117,15 @@ async function start(): Promise<void> {
   window.__conservator = {
     state: () => viewer.state,
     rect: () => viewer.paintingRect,
-    zoomTo: (zoom) => viewer.zoomTo(zoom),
-    showWhole: () => viewer.showWhole(),
+    // Marked as loading at once, so a test never reads a stale "ready".
+    zoomTo: (zoom) => {
+      root.dataset.state = 'loading';
+      viewer.zoomTo(zoom);
+    },
+    showWhole: () => {
+      root.dataset.state = 'loading';
+      viewer.showWhole();
+    },
   };
 
   const asked = new URL(location.href).searchParams.get('p');
