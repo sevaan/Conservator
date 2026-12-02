@@ -17,7 +17,8 @@ import {
 interface Tile {
   id: TileId;
   key: string;
-  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
+  mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  texture: THREE.Texture;
   bitmap: ImageBitmap;
   lastUsed: number;
 }
@@ -32,6 +33,17 @@ function unitQuad(): THREE.BufferGeometry {
   g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2));
   g.setIndex([0, 1, 2, 0, 2, 3]);
   return g;
+}
+
+/** What the surface shader needs to know about the tile it is drawing. */
+export interface TileSurface {
+  /** Where the tile sits in the image (0..1, origin top left). */
+  rect: Rect;
+  /** Tile size in pixels. */
+  width: number;
+  height: number;
+  /** World size of one of its pixels. */
+  texelWorld: number;
 }
 
 export class TiledPainting {
@@ -50,6 +62,8 @@ export class TiledPainting {
     private readonly baseUrl: string,
     readonly pyramid: Pyramid,
     private readonly anisotropy: number,
+    /** Makes the surface material for one tile. */
+    private readonly makeMaterial: (map: THREE.Texture, tile: TileSurface) => THREE.ShaderMaterial,
     /** Called whenever what is drawn has changed. */
     private readonly onChange: () => void,
   ) {
@@ -95,10 +109,12 @@ export class TiledPainting {
       }
     }
 
+    // Coarser tiles stay underneath only until the sharp ones have all
+    // arrived; after that they would be shaded and then covered.
+    const covered = this.level > 0 && sharp.every((t) => this.tiles.has(tileKey(t)));
     for (const tile of this.tiles.values()) {
       if (wantedKeys.has(tile.key)) tile.lastUsed = this.clock;
-      // Coarser tiles stay visible underneath until the sharp ones arrive.
-      tile.mesh.visible = tile.id.level <= this.level;
+      tile.mesh.visible = tile.id.level === this.level || (tile.id.level < this.level && !covered);
     }
 
     this.pump();
@@ -141,17 +157,20 @@ export class TiledPainting {
     texture.anisotropy = this.anisotropy;
     texture.needsUpdate = true;
 
-    // Marked transparent so tiles are drawn in renderOrder with the wall shadow,
-    // which must sit underneath them. Three.js draws opaque things first otherwise.
-    const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthTest: false, depthWrite: false });
-    const mesh = new THREE.Mesh(this.quad, material);
     const r = tileRect(this.pyramid, id);
+    const material = this.makeMaterial(texture, {
+      rect: r,
+      width: bitmap.width,
+      height: bitmap.height,
+      texelWorld: ((r.x1 - r.x0) * this.aspect) / bitmap.width,
+    });
+    const mesh = new THREE.Mesh(this.quad, material);
     mesh.position.set((r.x0 - 0.5) * this.aspect, 0.5 - r.y0, 0);
     mesh.scale.set((r.x1 - r.x0) * this.aspect, r.y1 - r.y0, 1);
     mesh.renderOrder = id.level;
-    mesh.visible = id.level <= this.level;
+    mesh.visible = false;
     this.group.add(mesh);
-    this.tiles.set(key, { id, key, mesh, bitmap, lastUsed: this.clock });
+    this.tiles.set(key, { id, key, mesh, texture, bitmap, lastUsed: this.clock });
     this.onChange();
   }
 
@@ -166,7 +185,7 @@ export class TiledPainting {
 
   private release(tile: Tile): void {
     this.group.remove(tile.mesh);
-    tile.mesh.material.map?.dispose();
+    tile.texture.dispose();
     tile.mesh.material.dispose();
     tile.bitmap.close();
     this.tiles.delete(tile.key);
