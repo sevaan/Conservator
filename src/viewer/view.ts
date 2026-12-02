@@ -29,10 +29,11 @@ export interface Limits {
  * `fullHeightPx` is the height in CSS pixels at which the picture is drawn
  * at its closest. Zoom stops there.
  */
-export function limits(aspect: number, vp: Viewport, fullHeightPx: number): Limits {
+export function limits(aspect: number, vp: Viewport, fullHeightPx: number, pad = 0): Limits {
   const availW = Math.max(1, vp.width - vp.inset.left - vp.inset.right);
   const availH = Math.max(1, vp.height - vp.inset.top - vp.inset.bottom);
-  const scale = Math.min(availW / aspect, availH);
+  // `pad` is extra room on every side, in world units, for a frame.
+  const scale = Math.min(availW / (aspect + 2 * pad), availH / (1 + 2 * pad));
   const fit: View = {
     cx: (vp.inset.right - vp.inset.left) / (2 * scale),
     cy: (vp.inset.top - vp.inset.bottom) / (2 * scale),

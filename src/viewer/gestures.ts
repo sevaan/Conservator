@@ -12,6 +12,8 @@ export interface GestureTarget {
   fling(vx: number, vy: number): void;
   /** Any touch has started; stop whatever motion was in progress. */
   grab(): void;
+  /** The last finger has lifted. */
+  release(): void;
   showWhole(): void;
 }
 
@@ -80,6 +82,7 @@ export function attachGestures(el: HTMLElement, target: GestureTarget): () => vo
       trail.length = 0;
       return;
     }
+    target.release();
     const isTap = e.type === 'pointerup' && !down.multi && down.moved < TAP_MOVE && e.timeStamp - down.t < TAP_TIME;
     if (isTap) {
       const near = Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < DOUBLE_TAP_DISTANCE;
@@ -126,7 +129,9 @@ export function attachGestures(el: HTMLElement, target: GestureTarget): () => vo
     const action = actions[e.key];
     if (!action || e.metaKey || e.ctrlKey || e.altKey) return;
     e.preventDefault();
+    target.grab();
     action();
+    target.release();
   };
 
   // Safari fires its own gesture events for pinches; they would zoom the page.

@@ -19,6 +19,14 @@ describe('limits', () => {
     expect(bottomGap - topGap).toBeCloseTo(160, 6);
   });
 
+  it('leaves room for a frame when asked', () => {
+    const pad = 0.1;
+    const framed = limits(aspect, phone, 8192, pad);
+    expect(framed.fit.scale * (aspect + 2 * pad)).toBeLessThanOrEqual(350 + 1e-9);
+    expect(framed.fit.scale * (1 + 2 * pad)).toBeLessThanOrEqual(644 + 1e-9);
+    expect(framed.fit.scale).toBeLessThan(lim.fit.scale);
+  });
+
   it('lets zoom reach the closest size given', () => {
     expect(lim.maxScale).toBe(8192);
   });
