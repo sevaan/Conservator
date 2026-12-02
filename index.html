@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-state="loading">
+  <head>
+    <meta charset="utf-8" />
+    <title>The Conservator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="A quiet game about restoring real old master paintings." />
+    <meta name="theme-color" content="#27302d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="studio">
+      <canvas id="view" tabindex="0" role="img" aria-label="The painting"></canvas>
+
+      <p id="status" role="status">Unpacking the crate</p>
+
+      <section id="label" class="label" aria-label="Wall label" hidden>
+        <p class="maker" id="l-maker"></p>
+        <p class="dates" id="l-dates"></p>
+        <h1 class="title"><i id="l-title"></i><span id="l-date"></span></h1>
+        <p class="facts" id="l-facts"></p>
+        <p class="credit" id="l-credit"></p>
+        <p class="rights">Photograph: <a id="l-rights" target="_blank" rel="noopener"></a></p>
+        <nav class="turn" id="turn" aria-label="Paintings" hidden>
+          <button id="prev" aria-label="Previous painting">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+          </button>
+          <span id="count"></span>
+          <button id="next" aria-label="Next painting">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+          </button>
+        </nav>
+      </section>
+
+      <button id="whole" class="pill" hidden>Whole picture</button>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

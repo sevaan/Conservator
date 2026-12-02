@@ -1,0 +1,12 @@
+{
+  "name": "The Conservator",
+  "short_name": "Conservator",
+  "description": "Restore real old master paintings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#27302d",
+  "theme_color": "#27302d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

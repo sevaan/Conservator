@@ -1,0 +1,242 @@
+/* The studio: a deep muted wall under north light, and a museum wall label. */
+
+:root {
+  --wall: #27302d;
+  --wall-lit: #36423d;
+  --wall-deep: #1b2220;
+  --linen: #ece6d8;
+  --linen-edge: #d9d1bf;
+  --ink: #26221d;
+  --ink-soft: #5d564b;
+  --brass: #b9975a;
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --gutter: 16px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--wall);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#studio {
+  position: fixed;
+  inset: 0;
+  /* Daylight from a high window on the left, falling off across the wall. */
+  background:
+    radial-gradient(120% 90% at 22% 8%, var(--wall-lit) 0%, transparent 62%),
+    linear-gradient(180deg, var(--wall) 0%, var(--wall-deep) 100%);
+}
+
+#view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  cursor: grab;
+}
+
+#view:active {
+  cursor: grabbing;
+}
+
+#view:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+
+#status {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 32px;
+  text-align: center;
+  font: italic 1.0625rem/1.4 var(--serif);
+  color: color-mix(in srgb, var(--linen) 72%, transparent);
+  pointer-events: none;
+}
+
+#status[hidden] {
+  display: none;
+}
+
+/* Wall label */
+
+.label {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(var(--gutter) + var(--safe-bottom));
+  width: min(21.5rem, calc(100% - 2 * var(--gutter)));
+  padding: 13px 16px 12px;
+  background: var(--linen);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px var(--linen-edge) inset,
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 8px 22px rgb(0 0 0 / 0.28);
+  font: 0.8125rem/1.38 var(--sans);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+.label[hidden] {
+  display: none;
+}
+
+.label.away {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.label p,
+.label h1 {
+  margin: 0;
+}
+
+.label .maker {
+  font: 600 1rem/1.25 var(--sans);
+  letter-spacing: 0.005em;
+}
+
+.label .dates {
+  color: var(--ink-soft);
+}
+
+.label .title {
+  margin-top: 7px;
+  font: 400 1.0625rem/1.28 var(--serif);
+  text-wrap: balance;
+}
+
+.label .facts {
+  margin-top: 2px;
+}
+
+.label .credit {
+  margin-top: 7px;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.label .rights {
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+/* The arrows share the last line of the label. */
+.label:has(.turn:not([hidden])) .rights {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  margin-bottom: -9px;
+  padding-right: 6.75rem;
+}
+
+.label a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink-soft) 45%, transparent);
+  text-underline-offset: 2px;
+}
+
+.turn {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  display: flex;
+  align-items: center;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.turn[hidden] {
+  display: none;
+}
+
+.turn button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.turn button:active {
+  background: rgb(0 0 0 / 0.07);
+}
+
+.turn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--gutter) + var(--safe-bottom));
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid color-mix(in srgb, var(--linen) 26%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--wall-deep) 78%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--linen);
+  font: 500 0.875rem/1 var(--sans);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.pill[hidden] {
+  display: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    transition: none;
+  }
+}
